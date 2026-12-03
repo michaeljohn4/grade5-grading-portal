@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 5 Grading System | Paarangalang Sentral ng Sta. Catalina</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-red: #8B0000;
+            --primary-blue: #0056b3;
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            background: var(--bg-gradient);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* --- LOGIN CARD --- */
+        .login-container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-top: 5px solid var(--primary-red);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .logo-wrapper {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+        }
+
+        .logo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        h1 { color: var(--primary-red); font-size: 1.5rem; margin-bottom: 5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .school-name { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 30px; font-weight: 600; line-height: 1.4; }
+
+        /* --- FORM ELEMENTS --- */
+        .form-group { margin-bottom: 20px; text-align: left; position: relative; }
+        
+        label { display: block; margin-bottom: 8px; color: var(--text-main); font-size: 0.9rem; font-weight: 600; }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input[type="password"].with-toggle { padding-right: 45px; }
+        input:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1); }
+
+        /* Toggle Eye Icon Styling */
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 38px;
+            cursor: pointer;
+            color: #666;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .toggle-password:hover { color: var(--primary-blue); }
+        .toggle-password svg { width: 20px; height: 20px; fill: currentColor; }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.1s ease;
+            margin-top: 10px;
+        }
+
+        button:hover { background-color: #6a0000; }
+        button:active { transform: scale(0.98); }
+
+        .error-msg { color: #dc3545; font-size: 0.9rem; margin-top: 15px; min-height: 20px; opacity: 0; transition: opacity 0.3s; }
+        .error-msg.visible { opacity: 1; }
+
+        .footer { margin-top: 30px; font-size: 0.75rem; color: #999; line-height: 1.5; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 480px) {
+            .login-container { padding: 30px 20px; }
+            h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <!-- Logo Section -->
+        <div class="logo-wrapper">
+            <img src="logo.png" alt="Paaralang Sentral ng Sta. Catalina Logo" id="schoolLogo">
+        </div>
+
+        <!-- Header Text -->
+        <h1>Grade 5 Grading System</h1>
+        <p class="school-name">Paaralang Sentral ng Sta. Catalina<br>Candelaria, Quezon</p>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter Username" autocomplete="off" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="with-toggle" placeholder="Enter Password" required>
+                
+                <!-- Show/Hide Toggle Icon -->
+                <span class="toggle-password" onclick="togglePasswordVisibility()" title="Show/Hide Password">
+                    <svg id="eyeOpen" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    <svg id="eyeClosed" style="display:none;" viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>
+                </span>
+            </div>
+
+            <button type="submit">Access Records</button>
+            
+            <div id="errorMsg" class="error-msg">Invalid username or password.</div>
+        </form>
+
+        <div class="footer">
+            © 2026 Grade 5 Secure Teacher Portal
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURATION - UPDATED USERNAME
+        const VALID_USER = "GRADE5";
+        const VALID_PASS = "GRDV2026";
+        const SHEET_URL = "https://docs.google.com/spreadsheets/d/1S3tVnFLsfWRlgGLP6VVxbVtJ3NfT4-rb0aR8hkzyBjU/edit?gid=0#gid=0";
+
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const userIn = document.getElementById('username').value.trim().toUpperCase();
+            const passIn = document.getElementById('password').value.trim();
+            const errorDiv = document.getElementById('errorMsg');
+
+            if (userIn === VALID_USER && passIn === VALID_PASS) {
+                window.location.href = SHEET_URL;
+            } else {
+                errorDiv.classList.add('visible');
+                const container = document.querySelector('.login-container');
+                container.style.animation = 'none';
+                container.offsetHeight; 
+                container.style.animation = 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both';
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const eyeOpen = document.getElementById('eyeOpen');
+            const eyeClosed = document.getElementById('eyeClosed');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeOpen.style.display = 'none';
+                eyeClosed.style.display = 'block';
+            } else {
+                passwordInput.type = 'password';
+                eyeOpen.style.display = 'block';
+                eyeClosed.style.display = 'none';
+            }
+        }
+
+        // Add shake keyframes dynamically
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes shake {
+                10%, 90% { transform: translate3d(-1px, 0, 0); }
+                20%, 80% { transform: translate3d(2px, 0, 0); }
+                30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+                40%, 60% { transform: translate3d(4px, 0, 0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>
